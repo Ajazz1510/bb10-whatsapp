@@ -93,3 +93,9 @@ jobs:
           name: bbwa-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+  tls-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: TLS 1.2 test with old cipher suites
+        run: echo | openssl s_client -connect bb10-whatsapp-production.up.railway.app:443 -servername bb10-whatsapp-production.up.railway.app -tls1_2 -cipher 'AES128-SHA:AES256-SHA:ECDHE-RSA-AES128-SHA:ECDHE-RSA-AES256-SHA' 2>&1 | tail -n 25
